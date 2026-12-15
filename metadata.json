@@ -1,0 +1,8 @@
+{
+  "name": "Yann Mbatchou — Portfolio Marketing Digital & IA",
+  "description": "Portfolio interactif 3D de Yann Mbatchou, Généraliste en Marketing Digital et Formateur en Marketing Digital et IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
