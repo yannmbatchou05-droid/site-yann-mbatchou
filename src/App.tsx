@@ -13,6 +13,129 @@ import { Language, TRANSLATIONS, ThemeMode } from './i18n/translations';
 
 const LANG_ORDER: Language[] = ['fr', 'en', 'zh'];
 
+const ROUTE_MAP: Record<
+  string,
+  {
+    sectionId: string;
+    titles: Record<Language, string>;
+    descriptions: Record<Language, string>;
+  }
+> = {
+  '/': {
+    sectionId: 'top',
+    titles: {
+      fr: 'Yann Mbatchou – Formateur Marketing Digital & IA, Expert Digital',
+      en: 'Yann Mbatchou – Digital Marketing & AI Trainer, Digital Expert',
+      zh: 'Yann Mbatchou – 数字营销与人工智能培训师 · 数字战略专家',
+    },
+    descriptions: {
+      fr: "Yann Mbatchou : Généraliste et Expert en Marketing Digital, Formateur en IA, Chef de projet digital au Cameroun et à l'international.",
+      en: 'Yann Mbatchou: Digital Marketing Generalist & Expert, AI Trainer, and Digital Project Manager.',
+      zh: 'Yann Mbatchou：数字营销全能专家、人工智能培训师与数字项目经理。',
+    },
+  },
+  '/services': {
+    sectionId: 'services',
+    titles: {
+      fr: 'Services – Yann Mbatchou | Expert Marketing Digital, IA & Chef de projet digital',
+      en: 'Services – Yann Mbatchou | Digital Marketing, AI & Project Management',
+      zh: '核心服务 – Yann Mbatchou | 数字营销与人工智能培训师',
+    },
+    descriptions: {
+      fr: 'Découvrez les 9 services de Yann Mbatchou : stratégie digitale, publicité, branding, contenu, automatisation web, réseaux sociaux et gestion de projets digitaux.',
+      en: 'Explore 9 digital growth services: strategy, paid ads, branding, content creation, web automation, and digital project management.',
+      zh: '探索 Yann Mbatchou 的 9 项专业数字服务：数字战略、广告、品牌、内容、自动化与数字项目管理。',
+    },
+  },
+  '/experiences': {
+    sectionId: 'experiences',
+    titles: {
+      fr: 'Expériences LinkedIn – Yann Mbatchou | Formateur en Marketing Digital et IA',
+      en: 'Experience – Yann Mbatchou | Digital Marketing & AI Trainer',
+      zh: '职业经历 – Yann Mbatchou | 数字营销与 AI 实战经验',
+    },
+    descriptions: {
+      fr: 'Parcours professionnel de Yann Mbatchou : formateur en marketing digital et IA, chef de projet digital, directeur artistique et stratège.',
+      en: 'Professional journey of Yann Mbatchou in digital strategy, creative production, digital project delivery, and AI training.',
+      zh: 'Yann Mbatchou 在数字战略、创意内容、项目管理与人工智能培训领域的职业履历。',
+    },
+  },
+  '/showreel': {
+    sectionId: 'showreel',
+    titles: {
+      fr: 'Showreel & Carte 3D – Yann Mbatchou | Branding & Motion Design',
+      en: 'Showreel & 3D Card – Yann Mbatchou | Branding & Motion Design',
+      zh: '作品展示与 3D 名片 – Yann Mbatchou',
+    },
+    descriptions: {
+      fr: 'Découvrez la carte de visite interactive 3D et le showreel motion design de Yann Mbatchou, expert digital et branding.',
+      en: "Explore Yann Mbatchou's interactive 3D business card and original motion design reel.",
+      zh: '探索 Yann Mbatchou 的 3D 交互式数字名片与原创动态展示视频。',
+    },
+  },
+  '/methode': {
+    sectionId: 'methode',
+    titles: {
+      fr: 'Méthode – Yann Mbatchou | Stratégie, Identité & Automatisation IA',
+      en: 'Methodology – Yann Mbatchou | Strategy, Brand & AI Automation',
+      zh: '合作方法论 – Yann Mbatchou',
+    },
+    descriptions: {
+      fr: 'Méthodologie en 3 étapes de Yann Mbatchou : diagnostic stratégique, contenu magnétique et déploiement automatisé par l’IA.',
+      en: '3-step methodology by Yann Mbatchou: strategic diagnosis, bold branding, and AI-automated execution.',
+      zh: '三步合作方法论：战略诊断、品牌内容打造与 AI 自动化落地。',
+    },
+  },
+  '/contact': {
+    sectionId: 'contact',
+    titles: {
+      fr: 'Contact WhatsApp – Yann Mbatchou | Chef de projet digital & Formateur IA',
+      en: 'Contact WhatsApp – Yann Mbatchou | Digital Project Manager & AI Trainer',
+      zh: '联系合作 – Yann Mbatchou | WhatsApp 快速咨询',
+    },
+    descriptions: {
+      fr: 'Contactez Yann Mbatchou directement sur WhatsApp pour vos projets digitaux, stratégies marketing ou formations en IA au Cameroun et à l’international.',
+      en: 'Contact Yann Mbatchou directly on WhatsApp for digital projects, marketing consulting, or corporate AI training.',
+      zh: '通过 WhatsApp 直接联系 Yann Mbatchou，开启您的数字项目或 AI 团队培训。',
+    },
+  },
+};
+
+function applyRouteSeoMeta(pathname: string, lang: Language) {
+  const normalizedPath = pathname.replace(/\/+$/, '') || '/';
+  const routeMeta = ROUTE_MAP[normalizedPath] || ROUTE_MAP['/'];
+  const title = routeMeta.titles[lang];
+  const description = routeMeta.descriptions[lang];
+  const canonicalUrl = `https://yannmbatchou.site${normalizedPath === '/' ? '/' : normalizedPath}`;
+
+  document.title = title;
+
+  const setMeta = (selector: string, attrName: string, attrVal: string, content: string) => {
+    let el = document.querySelector(selector) as HTMLMetaElement | null;
+    if (!el) {
+      el = document.createElement('meta');
+      el.setAttribute(attrName, attrVal);
+      document.head.appendChild(el);
+    }
+    el.content = content;
+  };
+
+  setMeta('meta[name="description"]', 'name', 'description', description);
+  setMeta('meta[property="og:title"]', 'property', 'og:title', title);
+  setMeta('meta[property="og:description"]', 'property', 'og:description', description);
+  setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+  setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+  setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+
+  let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  if (!canonicalLink) {
+    canonicalLink = document.createElement('link');
+    canonicalLink.rel = 'canonical';
+    document.head.appendChild(canonicalLink);
+  }
+  canonicalLink.href = canonicalUrl;
+}
+
 export default function App() {
   const [lang, setLang] = useState<Language>(() => {
     try {
@@ -54,35 +177,41 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    const titles: Record<Language, string> = {
-      fr: 'Yann Mbatchou – Formateur Marketing Digital & IA, Expert Digital',
-      en: 'Yann Mbatchou – Digital Marketing & AI Trainer, Digital Expert',
-      zh: 'Yann Mbatchou – 数字营销与人工智能培训师 · 数字战略专家',
-    };
-    document.title = titles[lang];
-
-    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
-    let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.rel = 'canonical';
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.href = canonicalUrl;
-
-    let ogUrlMeta = document.querySelector('meta[property="og:url"]') as HTMLMetaElement | null;
-    if (!ogUrlMeta) {
-      ogUrlMeta = document.createElement('meta');
-      ogUrlMeta.setAttribute('property', 'og:url');
-      document.head.appendChild(ogUrlMeta);
-    }
-    ogUrlMeta.content = canonicalUrl;
+    applyRouteSeoMeta(window.location.pathname, lang);
 
     try {
       localStorage.setItem('ym_lang', lang);
     } catch {
       // ignore storage errors
     }
+  }, [lang]);
+
+  useEffect(() => {
+    const scrollToPath = (pathname: string, smooth: boolean) => {
+      const normalized = pathname.replace(/\/+$/, '') || '/';
+      const route = ROUTE_MAP[normalized];
+      if (route && route.sectionId !== 'top') {
+        const el = document.getElementById(route.sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+        }
+      } else if (normalized === '/') {
+        window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      }
+      applyRouteSeoMeta(normalized, lang);
+    };
+
+    const timer =
+      window.location.pathname !== '/'
+        ? window.setTimeout(() => scrollToPath(window.location.pathname, false), 120)
+        : null;
+
+    const onPopState = () => scrollToPath(window.location.pathname, true);
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      if (timer !== null) window.clearTimeout(timer);
+      window.removeEventListener('popstate', onPopState);
+    };
   }, [lang]);
 
   const cycleLanguage = () => {
@@ -94,12 +223,33 @@ export default function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
+  const navigateToPage = (
+    path: string,
+    sectionId: string,
+    e?: React.MouseEvent<HTMLAnchorElement>
+  ) => {
+    if (e) e.preventDefault();
+    if (window.location.pathname !== path) {
+      window.history.pushState(null, '', path);
+    }
+    applyRouteSeoMeta(path, lang);
+    if (sectionId === 'top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    setMobileMenuOpen(false);
+  };
+
   const navItems = [
-    { href: '#services', label: t.nav.services },
-    { href: '#experiences', label: t.nav.experiences },
-    { href: '#showreel', label: t.nav.showreel },
-    { href: '#methode', label: t.nav.method },
-    { href: '#contact', label: t.nav.contact },
+    { path: '/services', sectionId: 'services', label: t.nav.services },
+    { path: '/experiences', sectionId: 'experiences', label: t.nav.experiences },
+    { path: '/showreel', sectionId: 'showreel', label: t.nav.showreel },
+    { path: '/methode', sectionId: 'methode', label: t.nav.method },
+    { path: '/contact', sectionId: 'contact', label: t.nav.contact },
   ];
 
   const handleSelectServiceInMatrix = (service: ServiceItem) => {
@@ -108,10 +258,7 @@ export default function App() {
 
   const handleRequestQuote = (service: ServiceItem) => {
     setQuoteServiceTitle(service.title);
-    const el = document.getElementById('contact');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    navigateToPage('/contact', 'contact');
   };
 
   const marqueePhrase =
@@ -128,7 +275,8 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-5">
           {/* Zone 1: Pure White YM Logo + Wordmark */}
           <a
-            href="#top"
+            href="/"
+            onClick={(e) => navigateToPage('/', 'top', e)}
             className="inline-flex items-center gap-2 sm:gap-3 min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1C2F96] dark:focus-visible:outline-[#60A5FA]"
           >
             <span className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#1C2F96]/90 shadow-xs shrink-0">
@@ -146,8 +294,9 @@ export default function App() {
           >
             {navItems.map((item) => (
               <a
-                key={item.href}
-                href={item.href}
+                key={item.path}
+                href={item.path}
+                onClick={(e) => navigateToPage(item.path, item.sectionId, e)}
                 className="hover:text-[#2548E8] dark:hover:text-white hover:underline underline-offset-4 transition-colors whitespace-nowrap"
               >
                 {item.label}
@@ -248,9 +397,9 @@ export default function App() {
               <nav aria-label="Menu de navigation mobile" className="flex flex-col gap-1">
                 {navItems.map((item) => (
                   <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
+                    key={item.path}
+                    href={item.path}
+                    onClick={(e) => navigateToPage(item.path, item.sectionId, e)}
                     className="px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/95 hover:text-white hover:bg-white/12 transition-colors"
                   >
                     {item.label}
@@ -363,7 +512,8 @@ export default function App() {
                   className="flex flex-wrap items-center gap-3 sm:gap-4"
                 >
                   <a
-                    href="#services"
+                    href="/services"
+                    onClick={(e) => navigateToPage('/services', 'services', e)}
                     className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#2548E8] hover:bg-[#1D35A8] text-white text-sm font-semibold transition-colors max-w-full shadow-sm"
                   >
                     <span>{t.hero.ctaServices}</span>
@@ -513,6 +663,14 @@ export default function App() {
                 className="hover:text-[#1C2F96] dark:hover:text-white transition-colors"
               >
                 {t.footer.linkedin}
+              </a>
+              <a
+                href="/sitemap.xml"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#1C2F96] dark:hover:text-white transition-colors"
+              >
+                Sitemap
               </a>
               <span>
                 © {new Date().getFullYear()} {PROFILE.fullName}
