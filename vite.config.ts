@@ -11,7 +11,7 @@ export default defineConfig(() => {
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // in production builds, and emits static per-route HTML snapshots for SEO crawlers.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -24,6 +24,73 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+
+          const distIndex = path.resolve(distDir, 'index.html');
+          if (fs.existsSync(distIndex)) {
+            const baseHtml = fs.readFileSync(distIndex, 'utf8');
+            const seoRoutes = [
+              {
+                slug: 'services',
+                title: 'Services – Yann Mbatchou | Expert Marketing Digital, IA &amp; Chef de projet digital',
+                description:
+                  'Découvrez les 9 services de Yann Mbatchou : stratégie digitale, publicité, branding, contenu, automatisation web, réseaux sociaux et gestion de projets digitaux.',
+              },
+              {
+                slug: 'experiences',
+                title: 'Expériences LinkedIn – Yann Mbatchou | Formateur en Marketing Digital et IA',
+                description:
+                  'Parcours professionnel de Yann Mbatchou : formateur en marketing digital et IA, chef de projet digital, directeur artistique et stratège.',
+              },
+              {
+                slug: 'showreel',
+                title: 'Showreel &amp; Carte 3D – Yann Mbatchou | Branding &amp; Motion Design',
+                description:
+                  'Découvrez la carte de visite interactive 3D et le showreel motion design de Yann Mbatchou, expert digital et branding.',
+              },
+              {
+                slug: 'methode',
+                title: 'Méthode – Yann Mbatchou | Stratégie, Identité &amp; Automatisation IA',
+                description:
+                  'Méthodologie en 3 étapes de Yann Mbatchou : diagnostic stratégique, contenu magnétique et déploiement automatisé par l’IA.',
+              },
+              {
+                slug: 'contact',
+                title: 'Contact WhatsApp – Yann Mbatchou | Chef de projet digital &amp; Formateur IA',
+                description:
+                  'Contactez Yann Mbatchou directement sur WhatsApp pour vos projets digitaux, stratégies marketing ou formations en IA au Cameroun et à l’international.',
+              },
+            ];
+
+            for (const route of seoRoutes) {
+              const routeUrl = `https://yannmbatchou.site/${route.slug}`;
+              let routeHtml = baseHtml
+                .replace(/<title>[\s\S]*?<\/title>/, `<title>${route.title}</title>`)
+                .replace(
+                  /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+                  `<meta name="description" content="${route.description}" />`
+                )
+                .replace(
+                  /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/,
+                  `<link rel="canonical" href="${routeUrl}" />`
+                )
+                .replace(
+                  /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/,
+                  `<meta property="og:url" content="${routeUrl}" />`
+                )
+                .replace(
+                  /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/,
+                  `<meta property="og:title" content="${route.title}" />`
+                )
+                .replace(
+                  /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
+                  `<meta property="og:description" content="${route.description}" />`
+                );
+
+              const routeDir = path.resolve(distDir, route.slug);
+              fs.mkdirSync(routeDir, {recursive: true});
+              fs.writeFileSync(path.resolve(routeDir, 'index.html'), routeHtml, 'utf8');
+            }
           }
         },
       },
