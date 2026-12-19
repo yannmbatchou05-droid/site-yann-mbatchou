@@ -55,6 +55,38 @@ export default defineConfig(() => {
                   'Méthodologie en 3 étapes de Yann Mbatchou : diagnostic stratégique, contenu magnétique et déploiement automatisé par l’IA.',
               },
               {
+                slug: 'blog',
+                title: 'Blog &amp; Réalisations Clients – Yann Mbatchou | SEO &amp; Marketing Digital',
+                description:
+                  'Études de cas réelles et résultats des meilleures entreprises accompagnées.',
+              },
+              {
+                slug: 'blog/cabinet-avocats-rodrigue-njike-yaounde',
+                title:
+                  'Réalisation SEO : Cabinet d’Avocats Rodrigue NJIKE (Top 3 « avocats à Yaoundé ») | Yann Mbatchou',
+                description:
+                  'Étude de cas complète : création de cabinetrodriguenjike.com, fiche Google Business et référencement local à Yaoundé (RGG3+JF5, Yaoundé). Classé dans le Top 3 sur « avocats à Yaoundé ».',
+                image:
+                  'https://yannmbatchou.site/assets/blog/cabinet-rodrigue-njike-cour-supreme-yaounde.jpg',
+              },
+              {
+                slug: 'blog/tchoupson-cameroun-materiel-electrique-cameroun',
+                title:
+                  'Réalisation Web &amp; SEO : Tchoupson Cameroun (Top 10 matériel &amp; appareillage électrique) | Yann Mbatchou',
+                description:
+                  'Étude de cas Tchoupson Cameroun : avant sans site web ni fiche Google Business, propulsée dans le Top 10 des entreprises de vente et fourniture de matériel et appareillages électriques grâce à tchoupsoncameroun.com.',
+                image:
+                  'https://yannmbatchou.site/assets/blog/tchoupson-cameroun-appareillage-electrique.jpg',
+              },
+              {
+                slug: 'blog/soie-originale-marketing-digital-ia-reseaux-sociaux',
+                title:
+                  'Réalisation Marketing Digital &amp; IA : Soie Originale (SEO, Google Business &amp; Réseaux Sociaux) | Yann Mbatchou',
+                description:
+                  'Accompagnement complet pour Soie Originale à Douala : coffrets cadeaux premium (foulard, lunettes, broche), formateur personnel du PDG en marketing digital et IA, co-responsable SEO et réseaux sociaux (Instagram, TikTok, Facebook).',
+                image: 'https://yannmbatchou.site/assets/aistudio/image_175f0592.png',
+              },
+              {
                 slug: 'contact',
                 title: 'Contact WhatsApp – Yann Mbatchou | Chef de projet digital &amp; Formateur IA',
                 description:
@@ -86,6 +118,18 @@ export default defineConfig(() => {
                   /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
                   `<meta property="og:description" content="${route.description}" />`
                 );
+
+              if ('image' in route && route.image) {
+                routeHtml = routeHtml
+                  .replace(
+                    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/,
+                    `<meta property="og:image" content="${route.image}" />`
+                  )
+                  .replace(
+                    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/,
+                    `<meta name="twitter:image" content="${route.image}" />`
+                  );
+              }
 
               const routeDir = path.resolve(distDir, route.slug);
               fs.mkdirSync(routeDir, {recursive: true});

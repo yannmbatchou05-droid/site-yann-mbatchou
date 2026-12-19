@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, Globe, Menu, Moon, Sun, X } from 'lucide-react';
+import { BlogArticlePage } from './components/BlogArticlePage';
+import { BlogHomeSection } from './components/BlogHomeSection';
+import { BlogIndexPage } from './components/BlogIndexPage';
 import { ContactSection } from './components/ContactSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
@@ -8,6 +11,7 @@ import { Name3DShowcase } from './components/Name3DShowcase';
 import { ServiceMatrix } from './components/ServiceMatrix';
 import { ShowreelAndCardSection } from './components/ShowreelAndCardSection';
 import { WhiteYMLogo } from './components/WhiteYMLogo';
+import { BLOG_POSTS, getBlogPostBySlug } from './data/blogData';
 import { PROFILE, ServiceItem } from './data/portfolioData';
 import { Language, TRANSLATIONS, ThemeMode } from './i18n/translations';
 
@@ -86,6 +90,19 @@ const ROUTE_MAP: Record<
       zh: '三步合作方法论：战略诊断、品牌内容打造与 AI 自动化落地。',
     },
   },
+  '/blog': {
+    sectionId: 'top',
+    titles: {
+      fr: 'Blog & Réalisations Clients – Yann Mbatchou | SEO & Marketing Digital',
+      en: 'Blog & Case Studies – Yann Mbatchou | SEO & Digital Marketing',
+      zh: '博客与项目案例 – Yann Mbatchou | SEO 与数字营销',
+    },
+    descriptions: {
+      fr: 'Études de cas réelles et réalisations SEO de Yann Mbatchou pour référencer les entreprises accompagnées et valoriser des résultats chiffrés.',
+      en: 'Verified SEO & web case studies by Yann Mbatchou showcasing client rankings and digital outcomes.',
+      zh: 'Yann Mbatchou 的实战 SEO 与网站项目案例集，赋能合作企业搜索排名并呈现真实成果。',
+    },
+  },
   '/contact': {
     sectionId: 'contact',
     titles: {
@@ -103,10 +120,30 @@ const ROUTE_MAP: Record<
 
 function applyRouteSeoMeta(pathname: string, lang: Language) {
   const normalizedPath = pathname.replace(/\/+$/, '') || '/';
-  const routeMeta = ROUTE_MAP[normalizedPath] || ROUTE_MAP['/'];
-  const title = routeMeta.titles[lang];
-  const description = routeMeta.descriptions[lang];
   const canonicalUrl = `https://yannmbatchou.site${normalizedPath === '/' ? '/' : normalizedPath}`;
+
+  let title = ROUTE_MAP['/'].titles[lang];
+  let description = ROUTE_MAP['/'].descriptions[lang];
+  let ogType = 'website';
+  let ogImage =
+    'https://yannmbatchou.site/assets/aistudio/WhatsApp_Image_2026-11-14_at_13.38.49_70069685.jpeg';
+
+  if (normalizedPath.startsWith('/blog/')) {
+    const slug = normalizedPath.slice('/blog/'.length);
+    const post = getBlogPostBySlug(slug);
+    if (post) {
+      title = post.content[lang].seoTitle;
+      description = post.content[lang].metaDescription;
+      ogType = 'article';
+      ogImage = `https://yannmbatchou.site${post.coverImage}`;
+    } else {
+      title = ROUTE_MAP['/blog'].titles[lang];
+      description = ROUTE_MAP['/blog'].descriptions[lang];
+    }
+  } else if (ROUTE_MAP[normalizedPath]) {
+    title = ROUTE_MAP[normalizedPath].titles[lang];
+    description = ROUTE_MAP[normalizedPath].descriptions[lang];
+  }
 
   document.title = title;
 
@@ -121,11 +158,14 @@ function applyRouteSeoMeta(pathname: string, lang: Language) {
   };
 
   setMeta('meta[name="description"]', 'name', 'description', description);
+  setMeta('meta[property="og:type"]', 'property', 'og:type', ogType);
   setMeta('meta[property="og:title"]', 'property', 'og:title', title);
   setMeta('meta[property="og:description"]', 'property', 'og:description', description);
   setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+  setMeta('meta[property="og:image"]', 'property', 'og:image', ogImage);
   setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
   setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+  setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImage);
 
   let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
   if (!canonicalLink) {
@@ -165,6 +205,10 @@ export default function App() {
   );
   const [quoteServiceTitle, setQuoteServiceTitle] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [currentPath, setCurrentPath] = useState<string>(() => {
+    if (typeof window === 'undefined') return '/';
+    return window.location.pathname.replace(/\/+$/, '') || '/';
+  });
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
@@ -177,26 +221,31 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    applyRouteSeoMeta(window.location.pathname, lang);
+    applyRouteSeoMeta(currentPath, lang);
 
     try {
       localStorage.setItem('ym_lang', lang);
     } catch {
       // ignore storage errors
     }
-  }, [lang]);
+  }, [lang, currentPath]);
 
   useEffect(() => {
     const scrollToPath = (pathname: string, smooth: boolean) => {
       const normalized = pathname.replace(/\/+$/, '') || '/';
-      const route = ROUTE_MAP[normalized];
-      if (route && route.sectionId !== 'top') {
-        const el = document.getElementById(route.sectionId);
-        if (el) {
-          el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
-        }
-      } else if (normalized === '/') {
+      setCurrentPath(normalized);
+      if (normalized === '/blog' || normalized.startsWith('/blog/')) {
         window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      } else {
+        const route = ROUTE_MAP[normalized];
+        if (route && route.sectionId !== 'top') {
+          const el = document.getElementById(route.sectionId);
+          if (el) {
+            el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+          }
+        } else if (normalized === '/') {
+          window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+        }
       }
       applyRouteSeoMeta(normalized, lang);
     };
@@ -229,17 +278,23 @@ export default function App() {
     e?: React.MouseEvent<HTMLAnchorElement>
   ) => {
     if (e) e.preventDefault();
-    if (window.location.pathname !== path) {
-      window.history.pushState(null, '', path);
+    const normalized = path.replace(/\/+$/, '') || '/';
+    if (window.location.pathname !== normalized) {
+      window.history.pushState(null, '', normalized);
     }
-    applyRouteSeoMeta(path, lang);
-    if (sectionId === 'top') {
+    setCurrentPath(normalized);
+    applyRouteSeoMeta(normalized, lang);
+
+    const isBlogView = normalized === '/blog' || normalized.startsWith('/blog/');
+    if (isBlogView || sectionId === 'top') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      const el = document.getElementById(sectionId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      window.setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 40);
     }
     setMobileMenuOpen(false);
   };
@@ -248,7 +303,7 @@ export default function App() {
     { path: '/services', sectionId: 'services', label: t.nav.services },
     { path: '/experiences', sectionId: 'experiences', label: t.nav.experiences },
     { path: '/showreel', sectionId: 'showreel', label: t.nav.showreel },
-    { path: '/methode', sectionId: 'methode', label: t.nav.method },
+    { path: '/blog', sectionId: 'top', label: t.nav.blog },
     { path: '/contact', sectionId: 'contact', label: t.nav.contact },
   ];
 
@@ -267,6 +322,13 @@ export default function App() {
   const whatsappDirectUrl = `${PROFILE.whatsappUrl}?text=${encodeURIComponent(
     t.hero.whatsappGreeting
   )}`;
+
+  const isBlogIndex = currentPath === '/blog';
+  const activeArticleSlug = currentPath.startsWith('/blog/')
+    ? currentPath.slice('/blog/'.length)
+    : null;
+  const activeArticle = activeArticleSlug ? getBlogPostBySlug(activeArticleSlug) : undefined;
+  const fallbackBlogPost = BLOG_POSTS[0];
 
   return (
     <div className="min-h-screen bg-[#F4F7FE] dark:bg-[#070D24] text-[#0F1D56] dark:text-[#F8FAFC] overflow-x-clip transition-colors duration-200">
@@ -460,8 +522,26 @@ export default function App() {
       </header>
 
       <main id="top">
-        {/* Responsive Hero Split (Moderate-3D Animated Title + Frameless 3D Blue Name) */}
-        <section className="relative pt-24 pb-12 sm:pb-14 lg:pt-28 lg:pb-20 bg-gradient-to-b from-[#FFFFFF] to-[#F4F7FE] dark:from-[#0A1333] dark:to-[#070D24] overflow-hidden transition-colors duration-200">
+        {activeArticleSlug ? (
+          <BlogArticlePage
+            post={activeArticle ?? fallbackBlogPost}
+            lang={lang}
+            content={t.blogSection}
+            onOpenBlogIndex={(e) => navigateToPage('/blog', 'top', e)}
+            onOpenArticle={(slug, e) => navigateToPage(`/blog/${slug}`, 'top', e)}
+            onExploreServices={(e) => navigateToPage('/services', 'services', e)}
+          />
+        ) : isBlogIndex ? (
+          <BlogIndexPage
+            lang={lang}
+            content={t.blogSection}
+            onBackHome={(e) => navigateToPage('/', 'top', e)}
+            onOpenArticle={(slug, e) => navigateToPage(`/blog/${slug}`, 'top', e)}
+          />
+        ) : (
+          <>
+            {/* Responsive Hero Split (Moderate-3D Animated Title + Frameless 3D Blue Name) */}
+            <section className="relative pt-24 pb-12 sm:pb-14 lg:pt-28 lg:pb-20 bg-gradient-to-b from-[#FFFFFF] to-[#F4F7FE] dark:from-[#0A1333] dark:to-[#070D24] overflow-hidden transition-colors duration-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Left Column: Simple Responsive Moderate-3D Typography */}
@@ -605,12 +685,22 @@ export default function App() {
           services={t.servicesSection.services}
         />
 
+        {/* Latest 3 Blog & Achievements Case Studies */}
+        <BlogHomeSection
+          lang={lang}
+          content={t.blogSection}
+          onOpenBlogIndex={(e) => navigateToPage('/blog', 'top', e)}
+          onOpenArticle={(slug, e) => navigateToPage(`/blog/${slug}`, 'top', e)}
+        />
+
         {/* Contact & Interactive Brief Builder */}
         <ContactSection
           preselectedServiceTitle={quoteServiceTitle}
           content={t.contactSection}
           services={t.servicesSection.services}
         />
+          </>
+        )}
       </main>
 
       {/* Nearly Transparent Frosted Glass Footer with Pure White YM Logo */}
@@ -663,6 +753,13 @@ export default function App() {
                 className="hover:text-[#1C2F96] dark:hover:text-white transition-colors"
               >
                 {t.footer.linkedin}
+              </a>
+              <a
+                href="/blog"
+                onClick={(e) => navigateToPage('/blog', 'top', e)}
+                className="hover:text-[#1C2F96] dark:hover:text-white transition-colors"
+              >
+                {t.nav.blog}
               </a>
               <a
                 href="/sitemap.xml"

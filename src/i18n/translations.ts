@@ -17,6 +17,7 @@ export interface TranslationBundle {
     experiences: string;
     showreel: string;
     method: string;
+    blog: string;
     contact: string;
     workTogether: string;
     openMenu: string;
@@ -117,6 +118,29 @@ export interface TranslationBundle {
       defaultMessage: string;
     };
   };
+  blogSection: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    viewAllArticles: string;
+    readCaseStudy: string;
+    allCategories: string;
+    categoryRealisations: string;
+    categorySeoWeb: string;
+    categoryTrainingSocial: string;
+    backToHome: string;
+    backToBlog: string;
+    websiteCreatedLabel: string;
+    websiteStatusHeading: string;
+    googleBusinessLabel: string;
+    locationLabel: string;
+    viewOnMapsLabel: string;
+    companyWhatsappLabel: string;
+    socialLinksLabel: string;
+    galleryHeading: string;
+    otherArticlesHeading: string;
+    exploreServicesButton: string;
+  };
   footer: {
     linkedin: string;
   };
@@ -131,6 +155,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       experiences: 'Expériences',
       showreel: 'Showreel',
       method: 'Méthode',
+      blog: 'Blog',
       contact: 'Contact',
       workTogether: 'Travaillons ensemble',
       openMenu: 'Ouvrir le menu mobile',
@@ -488,6 +513,31 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         defaultMessage: 'Je souhaite échanger sur une collaboration.',
       },
     },
+    blogSection: {
+      eyebrow: 'Blog & Réalisations Clients',
+      heading:
+        'Études de cas réelles et résultats des meilleures entreprises accompagnées.',
+      subtitle:
+        'Toutes les entreprises et cabinets présentés ici comptent parmi les meilleures références de leurs domaines.',
+      viewAllArticles: 'Voir tout le blog',
+      readCaseStudy: 'Lire l’étude de cas',
+      allCategories: 'Tous les articles',
+      categoryRealisations: 'Réalisations',
+      categorySeoWeb: 'Web & SEO Local',
+      categoryTrainingSocial: 'Formation IA & Réseaux',
+      backToHome: 'Retour à l’accueil',
+      backToBlog: 'Retour au blog',
+      websiteCreatedLabel: 'Site web créé',
+      websiteStatusHeading: 'Site e-commerce',
+      googleBusinessLabel: 'Fiche Google Business créée',
+      locationLabel: 'Localisation',
+      viewOnMapsLabel: 'Ouvrir sur Google Maps',
+      companyWhatsappLabel: 'WhatsApp direct',
+      socialLinksLabel: 'Réseaux sociaux co-gérés',
+      galleryHeading: 'Visuels & identité de l’entreprise',
+      otherArticlesHeading: 'Autres articles & réalisations',
+      exploreServicesButton: 'Voir les 9 services',
+    },
     footer: {
       linkedin: 'LinkedIn',
     },
@@ -501,6 +551,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       experiences: 'Experience',
       showreel: 'Showreel',
       method: 'Method',
+      blog: 'Blog',
       contact: 'Contact',
       workTogether: 'Work together',
       openMenu: 'Open mobile menu',
@@ -858,6 +909,31 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         defaultMessage: 'I would like to discuss a collaboration.',
       },
     },
+    blogSection: {
+      eyebrow: 'Blog & Client Achievements',
+      heading:
+        'Verified case studies and results for leading businesses accompanied.',
+      subtitle:
+        'Every company and firm showcased here stands among the very best leaders in its industry.',
+      viewAllArticles: 'View all articles',
+      readCaseStudy: 'Read case study',
+      allCategories: 'All articles',
+      categoryRealisations: 'Achievements',
+      categorySeoWeb: 'Web & Local SEO',
+      categoryTrainingSocial: 'AI Training & Social',
+      backToHome: 'Back to home',
+      backToBlog: 'Back to blog',
+      websiteCreatedLabel: 'Website built',
+      websiteStatusHeading: 'E-commerce website',
+      googleBusinessLabel: 'Google Business Profile',
+      locationLabel: 'Location',
+      viewOnMapsLabel: 'Open in Google Maps',
+      companyWhatsappLabel: 'Company WhatsApp',
+      socialLinksLabel: 'Co-managed social channels',
+      galleryHeading: 'Company visuals & showcase',
+      otherArticlesHeading: 'More articles & case studies',
+      exploreServicesButton: 'Explore all 9 services',
+    },
     footer: {
       linkedin: 'LinkedIn',
     },
@@ -871,6 +947,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       experiences: '职业经历',
       showreel: '作品展示',
       method: '方法论',
+      blog: '博客案例',
       contact: '联系合作',
       workTogether: '合作共赢',
       openMenu: '打开导航菜单',
@@ -1222,6 +1299,29 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         detailsField: '具体需求说明',
         defaultMessage: '我希望进一步沟通合作事宜。',
       },
+    },
+    blogSection: {
+      eyebrow: '博客与真实项目案例',
+      heading: '携手各行业顶尖企业，呈现真实网站与数字化增长成果。',
+      subtitle: '这里展示的每一家企业与律所，均为各自专业领域中最具实力的标杆代表。',
+      viewAllArticles: '查看全部文章',
+      readCaseStudy: '阅读完整案例',
+      allCategories: '全部文章',
+      categoryRealisations: '项目案例',
+      categorySeoWeb: '官网与本地 SEO',
+      categoryTrainingSocial: 'AI 培训与社交媒体',
+      backToHome: '返回首页',
+      backToBlog: '返回博客列表',
+      websiteCreatedLabel: '建设官网',
+      websiteStatusHeading: '电商网站状态',
+      googleBusinessLabel: 'Google 商家档案',
+      locationLabel: '地址位置',
+      viewOnMapsLabel: '在 Google 地图中查看',
+      companyWhatsappLabel: '企业 WhatsApp 直连',
+      socialLinksLabel: '共同运营的社交媒体',
+      galleryHeading: '企业官方影像展示',
+      otherArticlesHeading: '更多文章与项目案例',
+      exploreServicesButton: '查看全部 9 项服务',
     },
     footer: {
       linkedin: 'LinkedIn',
