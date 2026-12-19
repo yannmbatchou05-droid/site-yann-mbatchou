@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { StaticReindeerTeam } from './ChristmasDecorations';
+import { AnimatedSantaSleighTeam } from './ChristmasDecorations';
 
 // Pre-allocated math helpers outside render loop (zero GC)
 const _vec3 = new THREE.Vector3();
@@ -701,11 +701,11 @@ export const Name3DShowcase: React.FC<Name3DShowcaseProps> = ({
 
   if (fallback) {
     return (
-      <div className="relative w-full h-[240px] sm:h-[340px] flex flex-col items-center justify-center select-none">
-        <div className="pointer-events-none absolute top-0 right-0 sm:right-2 z-10">
-          <StaticReindeerTeam />
+      <div className="relative w-full h-[260px] sm:h-[360px] flex flex-col items-center justify-center select-none">
+        <div className="pointer-events-none absolute -top-3 inset-x-0 flex justify-center z-10">
+          <AnimatedSantaSleighTeam />
         </div>
-        <p className="font-display text-5xl sm:text-6xl font-bold tracking-tight text-[#1E38B8] dark:text-[#60A5FA]">
+        <p className="font-display text-5xl sm:text-6xl font-bold tracking-tight text-[#1E38B8] dark:text-[#60A5FA] mt-10 sm:mt-12">
           YANN
         </p>
         <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#2548E8] dark:text-[#93C5FD] mt-1">
@@ -716,9 +716,9 @@ export const Name3DShowcase: React.FC<Name3DShowcaseProps> = ({
   }
 
   return (
-    <div className="relative w-full h-[250px] sm:h-[360px] lg:h-[430px]">
-      <div className="pointer-events-none absolute -top-2 right-0 sm:top-0 sm:right-2 z-10">
-        <StaticReindeerTeam />
+    <div className="relative w-full h-[270px] sm:h-[370px] lg:h-[430px]">
+      <div className="pointer-events-none absolute -top-4 inset-x-0 sm:-top-2 flex justify-center z-10">
+        <AnimatedSantaSleighTeam />
       </div>
       <div
         ref={mountRef}

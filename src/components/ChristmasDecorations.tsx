@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 interface Snowflake {
   x: number;
@@ -368,104 +368,409 @@ export const SantaGiftPopup: React.FC<{ triggerKey: number }> = ({ triggerKey })
 };
 
 /**
- * Static (non-animated) illustration of two little reindeer with taut ropes pulling "Yann Mbatchou".
+ * Animated Christmas sleigh pulled by two little galloping reindeer,
+ * carrying Santa Claus and wrapped gifts behind them above "Yann Mbatchou".
  */
-export const StaticReindeerTeam: React.FC = () => (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 280 120"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className="pointer-events-none select-none w-44 sm:w-56 lg:w-64 h-auto"
-  >
-    {/* Two taut pulling ropes extending down-left toward YANN MBATCHOU */}
-    <path
-      d="M4 108 Q 52 84 128 60"
-      stroke="#D97706"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-    />
-    <path
-      d="M18 114 Q 82 90 192 64"
-      stroke="#B45309"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeDasharray="4 2"
-    />
-    {/* Small anchor knots / festive bow where ropes pull YANN MBATCHOU */}
-    <circle cx="5" cy="108" r="3" fill="#DC2626" />
-    <circle cx="19" cy="114" r="3" fill="#FACC15" />
+export const AnimatedSantaSleighTeam: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
 
-    {/* Back / Second Little Reindeer (slightly higher & offset left) */}
-    <g transform="translate(82, 8)">
-      {/* Antlers */}
-      <path
-        d="M52 16 C 48 6, 42 4, 38 6 M46 9 L 48 2 M56 15 C 58 6, 63 3, 68 5 M60 8 L 62 1"
-        stroke="#78350F"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      {/* Ears & Tail */}
-      <ellipse cx="45" cy="19" rx="4" ry="2.2" transform="rotate(-20 45 19)" fill="#92400E" />
-      <path d="M12 31 L 6 26 L 13 27 Z" fill="#FDE68A" />
-      {/* Body & Legs (static trot pose) */}
-      <path
-        d="M14 33 C 14 25, 24 24, 36 25 L 44 25 L 48 16 L 56 16 L 54 27 C 56 32, 52 38, 45 39 L 22 39 C 16 39, 14 36, 14 33 Z"
-        fill="#A16207"
-      />
-      {/* Head & Snout */}
-      <ellipse cx="56" cy="19" rx="7" ry="5" fill="#A16207" />
-      <circle cx="62" cy="18.5" r="2" fill="#1E293B" />
-      <circle cx="55.5" cy="17.5" r="1.2" fill="#0F172A" />
-      {/* Legs */}
-      <path
-        d="M20 38 L 15 53 M28 38 L 32 52 M42 38 L 39 53 M49 37 L 57 49"
-        stroke="#854D0E"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-      />
-      {/* Festive Red & Gold Harness Collar */}
-      <path d="M43 24 L 49 34" stroke="#DC2626" strokeWidth="3.2" strokeLinecap="round" />
-      <circle cx="47" cy="34" r="2.2" fill="#FACC15" />
-    </g>
+  const sleighFlightAnim = prefersReducedMotion
+    ? undefined
+    : {
+        x: [-14, 14, -14],
+        y: [0, -7, 0, -4, 0],
+        rotate: [-1.4, 1.5, -1.4],
+      };
 
-    {/* Lead / Front Little Reindeer (with classic bright red nose) */}
-    <g transform="translate(154, 14)">
-      {/* Antlers */}
-      <path
-        d="M55 16 C 51 5, 45 3, 40 5 M49 8 L 51 1 M59 15 C 62 5, 67 2, 72 4 M64 7 L 66 0"
-        stroke="#78350F"
-        strokeWidth="2.1"
-        strokeLinecap="round"
-      />
-      {/* Ear & Tail */}
-      <ellipse cx="48" cy="19" rx="4.2" ry="2.2" transform="rotate(-18 48 19)" fill="#92400E" />
-      <path d="M12 32 L 5 26 L 14 27 Z" fill="#FDE68A" />
-      {/* Body & Neck */}
-      <path
-        d="M14 34 C 14 25, 25 24, 38 25 L 46 25 L 51 15 L 59 16 L 56 28 C 58 33, 54 40, 47 40 L 22 40 C 16 40, 14 37, 14 34 Z"
-        fill="#B45309"
-      />
-      {/* Belly highlight */}
-      <path
-        d="M23 39 C 31 40, 40 40, 45 38 C 40 36, 30 36, 23 39 Z"
-        fill="#FDE68A"
-        opacity="0.7"
-      />
-      {/* Head & Classic Red Nose */}
-      <ellipse cx="59" cy="19.5" rx="7.5" ry="5.2" fill="#B45309" />
-      <circle cx="66.5" cy="19" r="2.6" fill="#EF4444" />
-      <circle cx="58.5" cy="18" r="1.3" fill="#0F172A" />
-      {/* Legs (static trot pose) */}
-      <path
-        d="M20 39 L 14 55 M29 39 L 33 54 M44 39 L 41 55 M52 38 L 61 50"
-        stroke="#92400E"
-        strokeWidth="3.4"
-        strokeLinecap="round"
-      />
-      {/* Harness Collar & Bell */}
-      <path d="M45 24 L 51 35" stroke="#DC2626" strokeWidth="3.4" strokeLinecap="round" />
-      <circle cx="49" cy="35" r="2.5" fill="#FACC15" />
-    </g>
-  </svg>
-);
+  const frontReindeerMotion = prefersReducedMotion
+    ? undefined
+    : {
+        y: [0, -1.2, 0],
+        rotate: [-0.9, 0.9, -0.9],
+      };
+
+  const backReindeerMotion = prefersReducedMotion
+    ? undefined
+    : {
+        y: [-0.8, 0.8, -0.8],
+        rotate: [0.9, -0.9, 0.9],
+      };
+
+  const frontLegSwing = prefersReducedMotion
+    ? undefined
+    : {
+        rotate: [-26, 26, -26],
+      };
+
+  const hindLegSwing = prefersReducedMotion
+    ? undefined
+    : {
+        rotate: [26, -26, 26],
+      };
+
+  const sleighWaveAnim = prefersReducedMotion
+    ? undefined
+    : {
+        rotate: [-8, 18, -8],
+      };
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      animate={sleighFlightAnim}
+      transition={{
+        duration: 5.4,
+        repeat: Infinity,
+        ease: 'easeInOut',
+      }}
+      className="pointer-events-none select-none will-change-transform"
+    >
+      <svg
+        viewBox="0 0 430 148"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-72 sm:w-88 lg:w-[25rem] h-auto drop-shadow-[0_10px_20px_rgba(15,29,86,0.22)]"
+      >
+        {/* Festive Golden Magic Stardust Trail behind the Sleigh */}
+        <motion.g
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : { opacity: [0.35, 1, 0.35], scale: [0.92, 1.06, 0.92] }
+          }
+          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          style={{ transformOrigin: '24px 102px' }}
+        >
+          <path
+            d="M16 92 L18 98 L24 100 L18 102 L16 108 L14 102 L8 100 L14 98 Z"
+            fill="#FACC15"
+          />
+          <path
+            d="M32 114 L33.5 118 L37.5 119.5 L33.5 121 L32 125 L30.5 121 L26.5 119.5 L30.5 118 Z"
+            fill="#FDE047"
+          />
+          <circle cx="8" cy="116" r="2.4" fill="#60A5FA" opacity="0.85" />
+          <circle cx="24" cy="84" r="2" fill="#FFFFFF" opacity="0.9" />
+          <circle cx="4" cy="103" r="1.7" fill="#FACC15" />
+        </motion.g>
+
+        {/* SANTA'S SLEIGH ("son truc de transport") + GIFTS + SANTA CLAUS */}
+        <g>
+          {/* Brown Gift Sack overflowing at back of sleigh */}
+          <path
+            d="M36 74 C32 52, 46 38, 66 42 C76 44, 80 56, 76 80 H40 L36 74 Z"
+            fill="#92400E"
+          />
+          <path
+            d="M44 43 Q56 49 67 43"
+            stroke="#FACC15"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+
+          {/* Stacked Gifts in the Sleigh */}
+          {/* Gift 1: Royal Blue box with Gold ribbon */}
+          <g transform="rotate(-10 56 54)">
+            <rect x="44" y="42" width="24" height="24" rx="3.5" fill="#2548E8" />
+            <rect x="42" y="39" width="28" height="6" rx="2" fill="#1D35A8" />
+            <rect x="54" y="39" width="4" height="27" fill="#FACC15" />
+            <rect x="44" y="52" width="24" height="4" fill="#FACC15" />
+          </g>
+
+          {/* Gift 2: Emerald Green box with Red ribbon */}
+          <g transform="rotate(8 82 58)">
+            <rect x="70" y="48" width="24" height="23" rx="3.5" fill="#16A34A" />
+            <rect x="68" y="45" width="28" height="5.5" rx="2" fill="#15803D" />
+            <rect x="80" y="45" width="4" height="26" fill="#EF4444" />
+            <rect x="70" y="57" width="24" height="3.8" fill="#EF4444" />
+          </g>
+
+          {/* Gift 3: Gold top mini gift */}
+          <g transform="rotate(-5 74 36)">
+            <rect x="64" y="30" width="18" height="16" rx="3" fill="#FACC15" />
+            <rect x="62.5" y="28" width="21" height="4.5" rx="1.8" fill="#EAB308" />
+            <rect x="71.5" y="28" width="3" height="18" fill="#DC2626" />
+          </g>
+
+          {/* Gift 4: Red & White front mini gift */}
+          <g>
+            <rect x="88" y="58" width="20" height="18" rx="3" fill="#EF4444" />
+            <rect x="86.5" y="55.5" width="23" height="4.5" rx="1.8" fill="#B91C1C" />
+            <rect x="96.5" y="55.5" width="3" height="20.5" fill="#FFFFFF" />
+          </g>
+
+          {/* Santa Claus seated inside the sleigh */}
+          <g>
+            {/* Waving Left Arm */}
+            <motion.g
+              animate={sleighWaveAnim}
+              transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }}
+              style={{ transformOrigin: '118px 63px' }}
+            >
+              <path
+                d="M118 64 C112 53, 108 44, 106 38"
+                stroke="#DC2626"
+                strokeWidth="7.5"
+                strokeLinecap="round"
+              />
+              <circle cx="105" cy="36" r="4.5" fill="#FFFFFF" />
+            </motion.g>
+
+            {/* Santa Red Coat & Fur Trim */}
+            <path
+              d="M106 86 C106 62, 118 54, 132 54 C146 54, 152 64, 152 86 H106 Z"
+              fill="#DC2626"
+            />
+            <rect x="112" y="75" width="38" height="5" rx="2" fill="#0F172A" />
+            <rect x="129" y="74" width="7" height="7" rx="1.5" stroke="#FACC15" strokeWidth="1.8" />
+
+            {/* Santa Face & Rosy Cheek */}
+            <circle cx="131" cy="40" r="11.5" fill="#FDBA74" />
+            <circle cx="136" cy="41.5" r="2.3" fill="#FB7185" opacity="0.6" />
+            <circle cx="135.5" cy="37.5" r="1.4" fill="#0F172A" />
+            <circle cx="140.5" cy="39.5" r="2" fill="#EF4444" />
+
+            {/* Fluffy White Beard */}
+            <path
+              d="M119 42 C119 54, 127 60, 136 58 C142 56, 144 48, 141 42 C136 45, 126 45, 119 42 Z"
+              fill="#FFFFFF"
+            />
+
+            {/* Santa Hat & Pom-Pom */}
+            <path
+              d="M119 34 C121 21, 133 17, 143 22 C145 25, 144 29, 141 33 H119 Z"
+              fill="#DC2626"
+            />
+            <rect x="118" y="31" width="25" height="5.5" rx="2.75" fill="#FFFFFF" />
+            <circle cx="115" cy="24" r="3.6" fill="#FFFFFF" />
+
+            {/* Forward Arm Holding Reins */}
+            <path
+              d="M136 65 L154 71"
+              stroke="#B91C1C"
+              strokeWidth="7"
+              strokeLinecap="round"
+            />
+            <circle cx="155.5" cy="71" r="4.2" fill="#FFFFFF" />
+          </g>
+
+          {/* Sleigh Outer Crimson Shell */}
+          <path
+            d="M34 52 C42 52, 46 66, 62 72 L120 72 C132 72, 144 64, 156 64 C164 64, 168 72, 162 84 C156 96, 138 106, 116 106 L52 106 C38 106, 30 94, 30 78 C30 64, 30 52, 34 52 Z"
+            fill="#DC2626"
+          />
+          {/* Sleigh Upper Decorative Gold Rim & Blue Accent Stripe */}
+          <path
+            d="M34 52 C42 52, 46 66, 62 72 L120 72 C132 72, 144 64, 156 64"
+            stroke="#FACC15"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M44 92 H138"
+            stroke="#2548E8"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M44 92 H138"
+            stroke="#FACC15"
+            strokeWidth="1.2"
+            strokeDasharray="6 5"
+            strokeLinecap="round"
+          />
+
+          {/* Sleigh Runner Struts */}
+          <path
+            d="M64 106 L58 118 M124 106 L128 118"
+            stroke="#B45309"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+
+          {/* Curved Metallic Gold Sleigh Runner */}
+          <path
+            d="M28 118 L148 118 C164 118, 174 108, 170 97 C167 90, 158 92, 160 98"
+            stroke="#D97706"
+            strokeWidth="4.8"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path
+            d="M30 117 L148 117 C162 117, 171 108, 168 98"
+            stroke="#FACC15"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            fill="none"
+          />
+        </g>
+
+        {/* Sleigh Prow Harness Ring */}
+        <circle cx="162" cy="79" r="2.6" fill="#FACC15" stroke="#92400E" strokeWidth="1" />
+
+        {/* TAUT HARNESS REINS & TRACES LOCKED FROM SANTA & SLEIGH PROW TO BOTH REINDEER COLLARS */}
+        {/* Upper leather rein: Santa's hand (155.5, 71) -> Back Reindeer collar top (248, 54) -> Lead Reindeer collar top (343, 56) */}
+        <path
+          d="M155.5 71 Q 200 66, 248 54 Q 296 65, 343 56"
+          stroke="#D97706"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          fill="none"
+        />
+
+        {/* BACK / SECOND ANIMATED LITTLE REINDEER (leading in front of sleigh) */}
+        <g transform="translate(205, 30)">
+          <motion.g
+            animate={backReindeerMotion}
+            transition={{ duration: 0.56, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ transformOrigin: '42px 34px' }}
+          >
+            {/* Antlers */}
+            <path
+              d="M52 16 C48 6, 42 4, 38 6 M46 9 L48 2 M56 15 C58 6, 63 3, 68 5 M60 8 L62 1"
+              stroke="#78350F"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+            />
+            {/* Ear & Tail */}
+            <ellipse cx="45" cy="19" rx="4" ry="2.2" transform="rotate(-20 45 19)" fill="#92400E" />
+            <path d="M12 31 L5 25 L13 27 Z" fill="#FDE68A" />
+
+            {/* Animated Hind Legs */}
+            <motion.g
+              animate={hindLegSwing}
+              transition={{ duration: 0.45, repeat: Infinity, ease: 'easeInOut' }}
+              style={{ transformOrigin: '24px 37px' }}
+            >
+              <path
+                d="M20 37 L13 54 M28 37 L33 53"
+                stroke="#854D0E"
+                strokeWidth="3.3"
+                strokeLinecap="round"
+              />
+            </motion.g>
+
+            {/* Animated Front Legs */}
+            <motion.g
+              animate={frontLegSwing}
+              transition={{ duration: 0.45, repeat: Infinity, ease: 'easeInOut' }}
+              style={{ transformOrigin: '45px 37px' }}
+            >
+              <path
+                d="M42 37 L38 53 M49 36 L58 49"
+                stroke="#854D0E"
+                strokeWidth="3.3"
+                strokeLinecap="round"
+              />
+            </motion.g>
+
+            {/* Body & Neck */}
+            <path
+              d="M14 33 C14 25, 24 24, 36 25 L44 25 L48 16 L56 16 L54 27 C56 32, 52 38, 45 39 L22 39 C16 39, 14 36, 14 33 Z"
+              fill="#A16207"
+            />
+            {/* Head & Snout */}
+            <ellipse cx="56" cy="19" rx="7" ry="5" fill="#A16207" />
+            <circle cx="62.2" cy="18.5" r="2.1" fill="#1E293B" />
+            <circle cx="55.5" cy="17.5" r="1.2" fill="#0F172A" />
+
+            {/* Red & Gold Harness Collar + Top Rein Ring */}
+            <path d="M43 24 L49 34" stroke="#DC2626" strokeWidth="3.3" strokeLinecap="round" />
+            <circle cx="43" cy="24" r="2" fill="#FACC15" />
+            <circle cx="47.5" cy="34" r="2.5" fill="#FACC15" />
+          </motion.g>
+        </g>
+
+        {/* LEAD / FRONT ANIMATED LITTLE REINDEER (RUDOLPH, leading at the front) */}
+        <g transform="translate(298, 32)">
+          <motion.g
+            animate={frontReindeerMotion}
+            transition={{ duration: 0.56, repeat: Infinity, ease: 'easeInOut', delay: 0.14 }}
+            style={{ transformOrigin: '42px 35px' }}
+          >
+            {/* Antlers */}
+            <path
+              d="M55 16 C51 5, 45 3, 40 5 M49 8 L51 1 M59 15 C62 5, 67 2, 72 4 M64 7 L66 0"
+              stroke="#78350F"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+            {/* Ear & Tail */}
+            <ellipse cx="48" cy="19" rx="4.2" ry="2.2" transform="rotate(-18 48 19)" fill="#92400E" />
+            <path d="M12 32 L5 26 L14 27 Z" fill="#FDE68A" />
+
+            {/* Animated Hind Legs */}
+            <motion.g
+              animate={hindLegSwing}
+              transition={{ duration: 0.45, repeat: Infinity, ease: 'easeInOut', delay: 0.14 }}
+              style={{ transformOrigin: '24px 38px' }}
+            >
+              <path
+                d="M20 38 L13 56 M29 38 L34 55"
+                stroke="#92400E"
+                strokeWidth="3.4"
+                strokeLinecap="round"
+              />
+            </motion.g>
+
+            {/* Animated Front Legs */}
+            <motion.g
+              animate={frontLegSwing}
+              transition={{ duration: 0.45, repeat: Infinity, ease: 'easeInOut', delay: 0.14 }}
+              style={{ transformOrigin: '47px 38px' }}
+            >
+              <path
+                d="M44 38 L40 56 M52 37 L62 50"
+                stroke="#92400E"
+                strokeWidth="3.4"
+                strokeLinecap="round"
+              />
+            </motion.g>
+
+            {/* Body & Neck */}
+            <path
+              d="M14 34 C14 25, 25 24, 38 25 L46 25 L51 15 L59 16 L56 28 C58 33, 54 40, 47 40 L22 40 C16 40, 14 37, 14 34 Z"
+              fill="#B45309"
+            />
+            {/* Belly highlight */}
+            <path
+              d="M23 39 C31 40, 40 40, 45 38 C40 36, 30 36, 23 39 Z"
+              fill="#FDE68A"
+              opacity="0.72"
+            />
+
+            {/* Head & Glowing Classic Red Nose */}
+            <ellipse cx="59" cy="19.5" rx="7.5" ry="5.2" fill="#B45309" />
+            <motion.circle
+              cx="66.5"
+              cy="19"
+              r="5.2"
+              fill="#EF4444"
+              animate={prefersReducedMotion ? undefined : { opacity: [0.18, 0.48, 0.18] }}
+              transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
+            />
+            <circle cx="66.5" cy="19" r="2.7" fill="#EF4444" />
+            <circle cx="58.5" cy="18" r="1.3" fill="#0F172A" />
+
+            {/* Harness Collar, Top Rein Ring & Bell */}
+            <path d="M45 24 L51 35" stroke="#DC2626" strokeWidth="3.5" strokeLinecap="round" />
+            <circle cx="45" cy="24" r="2.1" fill="#FACC15" />
+            <circle cx="49" cy="35" r="2.7" fill="#FACC15" />
+          </motion.g>
+        </g>
+
+        {/* Lower Pulling Trace Strap: Sleigh Prow (162, 79) -> Back Reindeer Bell (252.5, 64) -> Lead Reindeer Bell (347, 67) */}
+        <path
+          d="M162 79 Q 208 72, 252.5 64 Q 300 68, 347 67"
+          stroke="#B45309"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          fill="none"
+        />
+        <circle cx="252.5" cy="64" r="2.5" fill="#FACC15" />
+        <circle cx="347" cy="67" r="2.7" fill="#FACC15" />
+      </svg>
+    </motion.div>
+  );
+};
+
