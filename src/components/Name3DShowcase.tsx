@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { StaticReindeerTeam } from './ChristmasDecorations';
 
 // Pre-allocated math helpers outside render loop (zero GC)
 const _vec3 = new THREE.Vector3();
@@ -700,7 +701,10 @@ export const Name3DShowcase: React.FC<Name3DShowcaseProps> = ({
 
   if (fallback) {
     return (
-      <div className="w-full h-[240px] sm:h-[340px] flex flex-col items-center justify-center select-none">
+      <div className="relative w-full h-[240px] sm:h-[340px] flex flex-col items-center justify-center select-none">
+        <div className="pointer-events-none absolute top-0 right-0 sm:right-2 z-10">
+          <StaticReindeerTeam />
+        </div>
         <p className="font-display text-5xl sm:text-6xl font-bold tracking-tight text-[#1E38B8] dark:text-[#60A5FA]">
           YANN
         </p>
@@ -712,10 +716,15 @@ export const Name3DShowcase: React.FC<Name3DShowcaseProps> = ({
   }
 
   return (
-    <div
-      ref={mountRef}
-      className="w-full h-[250px] sm:h-[360px] lg:h-[430px]"
-      aria-label={ariaLabel}
-    />
+    <div className="relative w-full h-[250px] sm:h-[360px] lg:h-[430px]">
+      <div className="pointer-events-none absolute -top-2 right-0 sm:top-0 sm:right-2 z-10">
+        <StaticReindeerTeam />
+      </div>
+      <div
+        ref={mountRef}
+        className="w-full h-full"
+        aria-label={ariaLabel}
+      />
+    </div>
   );
 };

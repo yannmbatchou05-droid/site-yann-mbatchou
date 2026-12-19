@@ -69,8 +69,39 @@
   transform: rotateY(180deg);
 }
 
+/* Festive holiday twinkle & gentle ornament sway */
+@keyframes christmas-twinkle {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes ornament-sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.animate-christmas-twinkle {
+  animation: christmas-twinkle 2.4s ease-in-out infinite;
+}
+
+.animate-ornament-sway {
+  animation: ornament-sway 4.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .animate-christmas-twinkle,
+  .animate-ornament-sway {
     animation: none;
   }
   html {

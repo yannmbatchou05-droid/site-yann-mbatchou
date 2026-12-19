@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, Globe, Menu, Moon, Sun, X } from 'lucide-react';
+import {
+  ChristmasCornerAccent,
+  ChristmasHeaderGarland,
+  ChristmasSnowfall,
+  SantaGiftPopup,
+} from './components/ChristmasDecorations';
 import { BlogArticlePage } from './components/BlogArticlePage';
 import { BlogHomeSection } from './components/BlogHomeSection';
 import { BlogIndexPage } from './components/BlogIndexPage';
@@ -205,6 +211,7 @@ export default function App() {
   );
   const [quoteServiceTitle, setQuoteServiceTitle] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [santaTriggerKey, setSantaTriggerKey] = useState(0);
   const [currentPath, setCurrentPath] = useState<string>(() => {
     if (typeof window === 'undefined') return '/';
     return window.location.pathname.replace(/\/+$/, '') || '/';
@@ -284,6 +291,7 @@ export default function App() {
     }
     setCurrentPath(normalized);
     applyRouteSeoMeta(normalized, lang);
+    setSantaTriggerKey((k) => k + 1);
 
     const isBlogView = normalized === '/blog' || normalized.startsWith('/blog/');
     if (isBlogView || sectionId === 'top') {
@@ -332,8 +340,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F4F7FE] dark:bg-[#070D24] text-[#0F1D56] dark:text-[#F8FAFC] overflow-x-clip transition-colors duration-200">
+      {/* Subtle Festive Christmas Snowfall Overlay */}
+      <ChristmasSnowfall isDark={isDark} />
+
       {/* Strict 3-Zone Top Bar Contract with Nearly Transparent Glass Effect */}
       <header className="fixed top-0 inset-x-0 z-40 border-b border-white/60 dark:border-white/15 bg-white/18 dark:bg-[#070D24]/35 backdrop-blur-md backdrop-saturate-150 shadow-[0_8px_32px_rgba(28,47,150,0.06)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.35)] ring-1 ring-inset ring-white/45 dark:ring-white/10 transition-colors duration-200">
+        <ChristmasHeaderGarland />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-5">
           {/* Zone 1: Pure White YM Logo + Wordmark */}
           <a
@@ -341,8 +353,8 @@ export default function App() {
             onClick={(e) => navigateToPage('/', 'top', e)}
             className="inline-flex items-center gap-2 sm:gap-3 min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1C2F96] dark:focus-visible:outline-[#60A5FA]"
           >
-            <span className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#1C2F96]/90 shadow-xs shrink-0">
-              <WhiteYMLogo size={26} />
+            <span className="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#1C2F96]/90 shadow-xs shrink-0 overflow-visible">
+              <WhiteYMLogo size={32} withSantaHat />
             </span>
             <span className="font-display text-sm sm:text-lg font-bold tracking-tight text-[#0F1D56] dark:text-white truncate">
               {PROFILE.fullName}
@@ -542,7 +554,8 @@ export default function App() {
           <>
             {/* Responsive Hero Split (Moderate-3D Animated Title + Frameless 3D Blue Name) */}
             <section className="relative pt-24 pb-12 sm:pb-14 lg:pt-28 lg:pb-20 bg-gradient-to-b from-[#FFFFFF] to-[#F4F7FE] dark:from-[#0A1333] dark:to-[#070D24] overflow-hidden transition-colors duration-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <ChristmasCornerAccent />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Left Column: Simple Responsive Moderate-3D Typography */}
               <div className="lg:col-span-6 flex flex-col justify-center py-2 sm:py-4">
@@ -716,8 +729,8 @@ export default function App() {
         <footer className="relative border-t border-white/65 dark:border-white/15 bg-white/20 dark:bg-[#0D1638]/40 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] text-[#0F1D56] dark:text-white py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#1C2F96]/90 shadow-xs shrink-0">
-                <WhiteYMLogo size={30} />
+              <span className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#1C2F96]/90 shadow-xs shrink-0 overflow-visible">
+                <WhiteYMLogo size={34} withSantaHat />
               </span>
               <div>
                 <p className="font-display text-sm font-bold text-[#0F1D56] dark:text-white">
@@ -782,6 +795,9 @@ export default function App() {
         label={t.nav.workTogether}
         greetingText={t.hero.whatsappGreeting}
       />
+
+      {/* Spring-animated Santa Claus with gifts on page navigation */}
+      <SantaGiftPopup triggerKey={santaTriggerKey} />
     </div>
   );
 }
