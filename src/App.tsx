@@ -14,6 +14,7 @@ import { ContactSection } from './components/ContactSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { Name3DShowcase } from './components/Name3DShowcase';
+import { OngoingProjectsSection } from './components/OngoingProjectsSection';
 import { ServiceMatrix } from './components/ServiceMatrix';
 import { ShowreelAndCardSection } from './components/ShowreelAndCardSection';
 import { WhiteYMLogo } from './components/WhiteYMLogo';
@@ -94,6 +95,19 @@ const ROUTE_MAP: Record<
       fr: 'Méthodologie en 3 étapes de Yann Mbatchou : diagnostic stratégique, contenu magnétique et déploiement automatisé par l’IA.',
       en: '3-step methodology by Yann Mbatchou: strategic diagnosis, bold branding, and AI-automated execution.',
       zh: '三步合作方法论：战略诊断、品牌内容打造与 AI 自动化落地。',
+    },
+  },
+  '/projets': {
+    sectionId: 'projets-en-cours',
+    titles: {
+      fr: 'Projets en cours – Yann Mbatchou | BY3 Digital, Cristalys Optic & Soie Originale',
+      en: 'Ongoing Projects – Yann Mbatchou | BY3 Digital, Cristalys Optic & Soie Originale',
+      zh: '进行中的项目 – Yann Mbatchou',
+    },
+    descriptions: {
+      fr: 'Découvrez les projets digitaux, e-commerce, SEO et SEA actuellement en cours avec BY3 Digital, Cristalys Optic et Soie Originale.',
+      en: 'Explore ongoing digital, e-commerce, SEO and SEA projects with BY3 Digital, Cristalys Optic and Soie Originale.',
+      zh: '探索 Yann Mbatchou 与 BY3 Digital、Cristalys Optic 及 Soie Originale 正在同步推进的数字化项目。',
     },
   },
   '/blog': {
@@ -602,26 +616,50 @@ export default function App() {
                     delay: 0.2,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="flex flex-wrap items-center gap-3 sm:gap-4"
+                  className="flex flex-col items-start gap-3"
                 >
-                  <a
-                    href="/services"
-                    onClick={(e) => navigateToPage('/services', 'services', e)}
-                    className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#2548E8] hover:bg-[#1D35A8] text-white text-sm font-semibold transition-colors max-w-full shadow-sm"
-                  >
-                    <span>{t.hero.ctaServices}</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+                    <a
+                      href="/services"
+                      onClick={(e) => navigateToPage('/services', 'services', e)}
+                      className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#2548E8] hover:bg-[#1D35A8] text-white text-sm font-semibold transition-colors max-w-full shadow-sm"
+                    >
+                      <span>{t.hero.ctaServices}</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </a>
 
-                  <a
-                    href={PROFILE.linkedinSearchUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold text-[#0F1D56] dark:text-white hover:text-[#2548E8] dark:hover:text-[#60A5FA] transition-colors max-w-full"
-                  >
-                    <span>{t.hero.ctaLinkedIn}</span>
-                    <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  </a>
+                    <a
+                      href={PROFILE.linkedinSearchUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold text-[#0F1D56] dark:text-white hover:text-[#2548E8] dark:hover:text-[#60A5FA] transition-colors max-w-full"
+                    >
+                      <span>{t.hero.ctaLinkedIn}</span>
+                      <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </a>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pl-0.5 text-sm font-semibold">
+                    <a
+                      href="#projets-en-cours"
+                      onClick={(e) => navigateToPage('/projets', 'projets-en-cours', e)}
+                      className="inline-flex items-center gap-1.5 text-[#2548E8] dark:text-[#60A5FA] hover:underline underline-offset-4 transition-colors"
+                    >
+                      <span>{t.hero.ctaOngoingProjects}</span>
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    </a>
+                    <span aria-hidden="true" className="text-[#94A3B8]">
+                      ·
+                    </span>
+                    <a
+                      href="/blog"
+                      onClick={(e) => navigateToPage('/blog', 'top', e)}
+                      className="inline-flex items-center gap-1.5 text-[#0F1D56] dark:text-[#CBD5E1] hover:text-[#2548E8] dark:hover:text-white hover:underline underline-offset-4 transition-colors"
+                    >
+                      <span>{t.hero.ctaBlog}</span>
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    </a>
+                  </div>
                 </motion.div>
               </div>
 
@@ -697,6 +735,9 @@ export default function App() {
           }}
           services={t.servicesSection.services}
         />
+
+        {/* Ongoing Projects (BY3 Digital, Cristalys Optic, Soie Originale) */}
+        <OngoingProjectsSection content={t.ongoingProjectsSection} />
 
         {/* Latest 3 Blog & Achievements Case Studies */}
         <BlogHomeSection

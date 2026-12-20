@@ -35,6 +35,8 @@ export interface TranslationBundle {
     description: string;
     ctaServices: string;
     ctaLinkedIn: string;
+    ctaOngoingProjects: string;
+    ctaBlog: string;
     whatsappGreeting: string;
     name3DAria: string;
   };
@@ -82,6 +84,28 @@ export interface TranslationBundle {
     eyebrow: string;
     heading: string;
     steps: MethodStep[];
+  };
+  ongoingProjectsSection: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    statusLabel: string;
+    exploreServicesLink: string;
+    blogLink: string;
+    visitSiteLabel: string;
+    items: Array<{
+      id: string;
+      index: string;
+      company: string;
+      role: string;
+      projectTitle: string;
+      description: string;
+      logoSrc: string;
+      logoAlt: string;
+      logoTone: 'dark' | 'light';
+      websiteUrl?: string;
+      websiteLabel?: string;
+    }>;
   };
   contactSection: {
     eyebrow: string;
@@ -174,6 +198,8 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         'Expert digital et chef de projet digital au Cameroun (Douala, Yaoundé) et à l’international, j’accompagne entreprises et dirigeants comme expert en marketing digital, expert en IA et formateur en IA : identité visuelle, publicité, conception web et automatisation.',
       ctaServices: 'Explorer les 9 services',
       ctaLinkedIn: 'Parcours LinkedIn',
+      ctaOngoingProjects: 'Projets en cours',
+      ctaBlog: 'Blog',
       whatsappGreeting: 'Bonjour Yann Mbatchou, je souhaite travailler avec vous.',
       name3DAria: 'Nom Yann Mbatchou en typographie 3D bleue',
     },
@@ -538,6 +564,56 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       otherArticlesHeading: 'Autres articles & réalisations',
       exploreServicesButton: 'Voir les 9 services',
     },
+    ongoingProjectsSection: {
+      eyebrow: 'Projets en cours',
+      heading: 'Missions actives et déploiements digitaux en cours.',
+      subtitle:
+        'Un aperçu des chantiers web, e-commerce, SEO et SEA actuellement pilotés avec mes partenaires et clients.',
+      statusLabel: 'En cours',
+      exploreServicesLink: 'Explorer les 9 services',
+      blogLink: 'Blog & Réalisations',
+      visitSiteLabel: 'Visiter le site',
+      items: [
+        {
+          id: 'by3-digital',
+          index: '01',
+          company: 'BY3 Digital',
+          role: 'Co-fondateur & Chef de projet digital',
+          projectTitle: 'Projets de référencement SEO & SEA',
+          description:
+            'Pilotage stratégique, coordination digitale et déploiement de campagnes de référencement naturel (SEO) et d’acquisition payante (SEA) sur by3digital.site.',
+          logoSrc: '/assets/logos/by3-digital-hd.png',
+          logoAlt: 'Logo BY3 Digital',
+          logoTone: 'dark',
+          websiteUrl: 'https://by3digital.site',
+          websiteLabel: 'by3digital.site',
+        },
+        {
+          id: 'cristalys-optic',
+          index: '02',
+          company: 'Cristalys Optic',
+          role: 'Chef de projet digital & créatif',
+          projectTitle: 'Projet de création de site web, référencement local et SEO',
+          description:
+            'Direction créative et gestion de projet pour la conception du site web de l’enseigne optique, accompagnée d’une stratégie complète de référencement local et SEO.',
+          logoSrc: '/assets/aistudio/Logo__il_Cristalys_Optic_2e21f6f0.png',
+          logoAlt: 'Logo Cristalys Optic',
+          logoTone: 'light',
+        },
+        {
+          id: 'soie-originale-ecom',
+          index: '03',
+          company: 'Soie Originale',
+          role: 'Formateur Digital & IA · Co-responsable SEO & Réseaux',
+          projectTitle: 'Projet de création d’un site web e-commerce',
+          description:
+            'Architecture et développement en cours de la boutique e-commerce dédiée aux coffrets cadeaux premium (foulards, lunettes tendance, broches) et à la commande en ligne.',
+          logoSrc: '/assets/logos/soie-originale-color-hd.png',
+          logoAlt: 'Logo Soie Originale',
+          logoTone: 'light',
+        },
+      ],
+    },
     footer: {
       linkedin: 'LinkedIn',
     },
@@ -570,6 +646,8 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         'I help companies, brands, and executives structure sustainable digital growth: from visual identity and targeted advertising to digital project management, web engineering, and hands-on AI training.',
       ctaServices: 'Explore 9 services',
       ctaLinkedIn: 'LinkedIn Journey',
+      ctaOngoingProjects: 'Ongoing projects',
+      ctaBlog: 'Blog',
       whatsappGreeting: 'Hello Yann Mbatchou, I would like to work together.',
       name3DAria: 'Yann Mbatchou in 3D royal blue typography',
     },
@@ -934,6 +1012,56 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       otherArticlesHeading: 'More articles & case studies',
       exploreServicesButton: 'Explore all 9 services',
     },
+    ongoingProjectsSection: {
+      eyebrow: 'Ongoing Projects',
+      heading: 'Active engagements and digital builds underway.',
+      subtitle:
+        'A look at the web, e-commerce, SEO and SEA initiatives currently in active delivery with partners and clients.',
+      statusLabel: 'In progress',
+      exploreServicesLink: 'Explore all 9 services',
+      blogLink: 'Blog & Achievements',
+      visitSiteLabel: 'Visit website',
+      items: [
+        {
+          id: 'by3-digital',
+          index: '01',
+          company: 'BY3 Digital',
+          role: 'Co-founder & Digital Project Manager',
+          projectTitle: 'SEO & SEA Search Marketing Projects',
+          description:
+            'Strategic leadership, digital delivery and execution of organic search (SEO) and paid search (SEA) visibility campaigns on by3digital.site.',
+          logoSrc: '/assets/logos/by3-digital-hd.png',
+          logoAlt: 'BY3 Digital logo',
+          logoTone: 'dark',
+          websiteUrl: 'https://by3digital.site',
+          websiteLabel: 'by3digital.site',
+        },
+        {
+          id: 'cristalys-optic',
+          index: '02',
+          company: 'Cristalys Optic',
+          role: 'Digital & Creative Project Manager',
+          projectTitle: 'Website Creation, Local SEO & Organic Search Project',
+          description:
+            'Creative direction and digital project leadership for the eyewear brand’s official website, paired with a structured Local SEO and organic ranking rollout.',
+          logoSrc: '/assets/aistudio/Logo__il_Cristalys_Optic_2e21f6f0.png',
+          logoAlt: 'Cristalys Optic logo',
+          logoTone: 'light',
+        },
+        {
+          id: 'soie-originale-ecom',
+          index: '03',
+          company: 'Soie Originale',
+          role: 'Digital & AI Trainer · Co-lead SEO & Social',
+          projectTitle: 'E-commerce Website Creation Project',
+          description:
+            'Design and ongoing development of the online e-commerce storefront showcasing luxury gift boxes (silk scarves, sunglasses, brooches) for direct ordering.',
+          logoSrc: '/assets/logos/soie-originale-color-hd.png',
+          logoAlt: 'Soie Originale logo',
+          logoTone: 'light',
+        },
+      ],
+    },
     footer: {
       linkedin: 'LinkedIn',
     },
@@ -966,6 +1094,8 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         '我助力企业、品牌与管理者构建可持续的数字增长体系：涵盖视觉品牌识别、精准数字广告、数字项目管理、网站与应用开发，以及实战型人工智能团队培训。',
       ctaServices: '探索 9 项专业服务',
       ctaLinkedIn: '领英职业履历',
+      ctaOngoingProjects: '进行中的项目',
+      ctaBlog: '博客案例',
       whatsappGreeting: '您好 Yann Mbatchou，我希望与您探讨合作机会。',
       name3DAria: 'Yann Mbatchou 立体皇家蓝 3D 字体展示',
     },
@@ -1322,6 +1452,52 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       galleryHeading: '企业官方影像展示',
       otherArticlesHeading: '更多文章与项目案例',
       exploreServicesButton: '查看全部 9 项服务',
+    },
+    ongoingProjectsSection: {
+      eyebrow: '进行中的项目',
+      heading: '正在推进的重点合作与数字化项目。',
+      subtitle: '展示当前与合作团队及品牌客户正在同步落地的官网建设、电子商务及 SEO/SEA 增长项目。',
+      statusLabel: '进行中',
+      exploreServicesLink: '查看全部 9 项服务',
+      blogLink: '博客与项目案例',
+      visitSiteLabel: '访问官网',
+      items: [
+        {
+          id: 'by3-digital',
+          index: '01',
+          company: 'BY3 Digital',
+          role: '联合创始人兼数字项目经理',
+          projectTitle: 'SEO 与 SEA 搜索引擎优化及推广项目',
+          description: '主导战略规划与数字项目交付，持续推进 by3digital.site 的 SEO 自然搜索优化与 SEA 付费获客活动。',
+          logoSrc: '/assets/logos/by3-digital-hd.png',
+          logoAlt: 'BY3 Digital 标志',
+          logoTone: 'dark',
+          websiteUrl: 'https://by3digital.site',
+          websiteLabel: 'by3digital.site',
+        },
+        {
+          id: 'cristalys-optic',
+          index: '02',
+          company: 'Cristalys Optic',
+          role: '数字与创意项目经理',
+          projectTitle: '官网建设、本地搜索及 SEO 优化项目',
+          description: '负责眼镜品牌的数字与创意项目管理，统筹官方网站搭建及本地搜索与自然 SEO 排名部署。',
+          logoSrc: '/assets/aistudio/Logo__il_Cristalys_Optic_2e21f6f0.png',
+          logoAlt: 'Cristalys Optic 标志',
+          logoTone: 'light',
+        },
+        {
+          id: 'soie-originale-ecom',
+          index: '03',
+          company: 'Soie Originale',
+          role: '数字营销与 AI 培训师 · 联合运营负责人',
+          projectTitle: '电子商务网站建设开发项目',
+          description: '正在架构与开发品牌专属电商官网，实现高端礼品盒（真丝方巾、时尚太阳镜、精致胸针）在线选购。',
+          logoSrc: '/assets/logos/soie-originale-color-hd.png',
+          logoAlt: 'Soie Originale 标志',
+          logoTone: 'light',
+        },
+      ],
     },
     footer: {
       linkedin: 'LinkedIn',
