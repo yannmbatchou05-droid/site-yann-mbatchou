@@ -752,12 +752,12 @@ export default function App() {
                 {PROFILE.whatsappDisplay}
               </a>
               <a
-                href={PROFILE.websiteUrl}
+                href="https://yannmbatchou.site/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#1C2F96] dark:hover:text-white transition-colors"
+                className="text-[10px] text-[#0F1D56]/25 dark:text-white/20 hover:text-[#0F1D56]/55 dark:hover:text-white/50 transition-colors"
               >
-                {PROFILE.websiteDisplay}
+                Réalisations et SEO par Yann Mbatchou
               </a>
               <a
                 href={PROFILE.linkedinSearchUrl}
@@ -773,14 +773,6 @@ export default function App() {
                 className="hover:text-[#1C2F96] dark:hover:text-white transition-colors"
               >
                 {t.nav.blog}
-              </a>
-              <a
-                href="/sitemap.xml"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#1C2F96] dark:hover:text-white transition-colors"
-              >
-                Sitemap
               </a>
               <span>
                 © {new Date().getFullYear()} {PROFILE.fullName}
